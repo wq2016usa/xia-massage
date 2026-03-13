@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home | xia'smassagehouston</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --brand:#b58a3a; /* 金色按钮 */
+      --brand-dark:#a2792c;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --bg:#ffffff;
+      --chip-bg:#000;
+      --chip-txt:#fff;
+      --radius:14px;
+      --container:1200px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:#fff;color:var(--text);font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* 容器与网格 */
+    .container{max-width:var(--container);margin:0 auto;padding:0 24px}
+    .grid{display:grid;gap:24px}
+    .grid-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+    .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    @media (max-width:1024px){.grid-5{grid-template-columns:repeat(3,1fr)}}
+    @media (max-width:720px){.grid-5,.grid-3{grid-template-columns:repeat(1,1fr)}}
+
+    /* 顶部导航 */
+    .nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #eee}
+    .nav-inner{height:72px;display:flex;align-items:center;gap:28px; justify-content:center;}
+    .logo{width:48px;height:48px;border-radius:8px;border:1px solid #e5e7eb;background:#ddd}
+    .links{display:flex;gap:30px;margin-right:120px;}
+    .links a{padding:8px 6px;border-radius:10px;font-weight:600}
+    .links a.active{color:#111}
+    .actions{display:flex;gap:12px}
+    .btn{height:40px;padding:0 16px;border-radius:999px;border:1px solid #e5e7eb;background:#fff;font-weight:700;cursor:pointer}
+    .btn.gold{background:var(--brand);border-color:var(--brand);color:#fff}
+    .btn.gold:hover{background:var(--brand-dark)}
+    .hamburger{display:none;margin-left:auto}
+    @media (max-width:860px){
+      .links{display:none}
+      .hamburger{display:block}
+    }
+
+    @media (max-width:860px){
+      .links {
+        display: flex;          /* 保持显示 */
+        flex-direction: row;    /* 横向排列 */
+        gap: 16px;              /* 手机屏幕可以缩小间距 */
+        justify-content: center;/* 居中（可改为flex-start靠左） */
+      }
+    }
+
+
+    .row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:10px 20px;
+  }
+  /* Left search circle */
+  .search-btn{
+      width:44px;
+      height:44px;
+      border-radius:50%;
+      background:#f3f4f6;        /* 浅灰背景 */
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border:1px solid #e5e7eb;  /* 浅灰边框 */
+      cursor:pointer;
+      transition:background .2s;
+    }
+    .search-btn:hover{
+      background:#e5e7eb;
+    }
+    .search-btn svg{
+      width:20px;
+      height:20px;
+      stroke:#111;  /* 图标颜色 */
+      stroke-width:2;
+      fill:none;
+    }
+  /* Center logo */
+  .logo{
+    width:90px;height:50px;
+    background:#8c8b73; /* gray-green background like screenshot */
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;
+    font-size:12px;
+  }
+  /* Right buttons */
+  .actions{display:flex;gap:12px}
+  .btn{
+    padding:8px 18px;
+    border-radius:20px;
+    border:1px solid #ccc;
+    background:#f5f5f5;
+    cursor:pointer;
+    font-size:14px;
+  }
+  .btn.gold{
+    background:#b58a3a;
+    border-color:#b58a3a;
+    color:#fff;
+  }
+
+    /* 横幅 */
+    .hero{position:relative}
+    .hero-img{height:520px;background:url('https://images.unsplash.com/photo-1544161515-4ab6ca6c296b?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat}
+    .hero-overlay{position:absolute;inset:0;display:flex;align-items:center}
+    .chips{display:flex;flex-direction:column;gap:14px;margin-left:28px;max-width:min(820px,92vw)}
+    .chip{display:inline-block;padding:10px 12px;border-radius:6px;background:var(--chip-bg);color:var(--chip-txt);font-size:28px;line-height:1.25;box-shadow:0 6px 20px rgba(0,0,0,.25);width:max-content}
+    .chip.small{font-size:22px}
+    .chip.tiny{font-size:20px}
+    @media (max-width:720px){
+      .hero-img{height:420px}
+      .chip{font-size:20px}
+      .chip.small{font-size:18px}
+      .chip.tiny{font-size:16px}
+      .chips{margin-left:16px;gap:10px}
+    }
+
+    .mobile-break::before { content:""; } /* 默认无换行 */
+@media (max-width:600px){
+  .mobile-break::before { content:"\A"; white-space:pre; } /* 小屏时加换行 */
+}
+
+    /* 分隔波浪+引导语 */
+    .wave-section{
+      position:relative;
+      background:#b58a3a; /* 金色背景 */
+      text-align:center;
+      color:#222;
+      font-size:22px;
+      font-weight:600;
+      line-height:1.6;
+      padding:80px 20px;
+    }
+
+    /* 顶部波浪 */
+    .wave-section .wave-top{
+      position:absolute;
+      top:-1px; left:0; width:100%; height:80px;
+    }
+
+    /* 底部波浪 */
+    .wave-section .wave-bottom{
+      position:absolute;
+      bottom:-1px; left:0; width:100%; height:80px;
+    }
+
+    .wave-section svg{
+      display:block;
+      width:100%;
+      height:100%;
+    }
+
+    /* Services 横排样式 */
+    .services-row{
+      display:grid;
+      grid-template-columns:repeat(5,minmax(0,1fr));
+      gap:36px;
+      align-items:start;
+      padding:24px 28px 40px;
+    }
+    .svc{
+      text-align:center;
+    }
+    .svc img{
+      /* 椭圆裁切 */
+      width:220px;           /* 与视觉接近，按需改 */
+      height:140px;
+      object-fit:cover;
+      border-radius:999px/700px; /* 做成椭圆 */
+      display:inline-block;
+      box-shadow:0 4px 20px rgba(0,0,0,.12);
+    }
+    .pill{
+      margin:18px auto 0;
+      padding:10px 24px;
+      width:max-content;
+      border-radius:999px;
+      background:#445760;   /* 深蓝灰色，贴近截图 */
+      color:#fff;
+      font-size:14px;
+      line-height:1;
+      letter-spacing:.2px;
+      box-shadow:0 2px 8px rgba(0,0,0,.12);
+    }
+
+    /* 响应式：中小屏改为 3/2/1 列 */
+    @media (max-width:1100px){
+      .services-row{grid-template-columns:repeat(3,1fr)}
+    }
+    @media (max-width:720px){
+      .services-row{grid-template-columns:repeat(2,1fr)}
+      .svc img{width:200px;height:128px}
+    }
+    @media (max-width:480px){
+      .services-row{grid-template-columns:1fr}
+      .svc img{width:240px;height:148px}
+    }
+
+
+    /* Testimonials */
+    .testimonials{
+      position:relative;
+      background:#b58a3a;
+      padding:80px 30px;
+      color:#222;
+      font-family:Georgia, serif;
+    }
+    .wave-top,.wave-bottom{
+      position:absolute;
+      left:0;width:100%;height:80px;
+    }
+    .wave-top{top:-1px}
+    .wave-bottom{bottom:-1px}
+
+    .container{
+      max-width:1200px;
+      margin:0 auto;
+    }
+
+    .reviews-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:40px 60px;
+    }
+    .review{
+      background:transparent;
+    }
+    .review .avatar{
+      width:60px;height:60px;
+      border-radius:50%;
+      background:#4b5563;
+      color:#fff;
+      font-size:24px;
+      display:flex;align-items:center;justify-content:center;
+      margin-bottom:12px;
+    }
+    .review h3{
+      margin:0 0 12px;
+      font-size:20px;
+      font-weight:700;
+    }
+    .review h3 span{
+      font-weight:400;
+      margin-left:6px;
+    }
+    .review p{
+      margin:0;
+      line-height:1.6;
+      font-size:15px;
+    }
+
+    @media (max-width:768px){
+      .reviews-grid{
+        grid-template-columns:1fr;
+      }
+    }
+
+
+    /* ===== Footer 样式 ===== */
+    :root{
+      --ft-bg:#171209;      /* 深棕黑背景（接近截图） */
+      --ft-text:#eee;       /* 正文字色 */
+      --ft-dim:#d9d4c8;     /* 次要文字色 */
+      --container:1180px;
+    }
+    .container{max-width:var(--container);margin:0 auto;padding:0 24px}
+
+    .site-footer{
+      background:var(--ft-bg);
+      color:var(--ft-text);
+      padding:48px 0 56px;
+      font-family:Georgia,serif;
+    }
+    .ft{
+      display:grid;
+      grid-template-columns: 260px 1fr 320px; /* 左窄 中宽 右窄 */
+      gap:40px 60px;
+    }
+    .ft-col h4{
+      margin:0 0 18px;
+      font-size:28px;            /* 与截图接近的大标题 */
+      font-weight:700;
+      color:#fff;
+    }
+    .ft-links a{
+      display:block;
+      color:var(--ft-dim);
+      margin:10px 0;
+      text-decoration:none;
+    }
+    .ft-links a:hover{color:#fff}
+    .ft-col p{
+      margin:0 0 18px;
+      color:var(--ft-dim);
+      line-height:1.8;
+    }
+    .ft-contact .row{
+      display:flex; gap:10px; align-items:center;
+      color:var(--ft-dim); margin:12px 0;
+    }
+    .ft-contact a{color:#fff; text-decoration:none}
+    .ft-contact a:hover{text-decoration:underline}
+    .ft-contact address{
+      font-style:normal; color:var(--ft-dim); line-height:1.9; margin-top:16px;
+    }
+
+    /* 响应式：中等屏改 2 列，小屏 1 列 */
+    @media (max-width:1024px){
+      .ft{grid-template-columns: 1fr 1fr; gap:32px}
+    }
+    @media (max-width:640px){
+      .ft{grid-template-columns: 1fr}
+      .ft-col h4{font-size:24px}
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- 顶部导航 -->
+  <header class="nav">
+    <div class="row">
+      <!-- 搜索按钮 -->
+      <button class="search-btn">
+        <!-- 放大镜 SVG -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="16.65" y1="16.65" x2="22" y2="22"></line>
+        </svg>
+      </button>
+
+      <!-- Center logo -->
+      <div class="logo">
+        <img src="images/logo.svg" alt="XIA's Massage Houston">
+      </div>
+
+      <!-- Right buttons -->
+      <div class="actions">
+        <button class="btn" onclick="location.href='signin.html'">Sign in</button>
+        <button class="btn gold" onclick="location.href='contact.html'">Contact Us</button>
+      </div>
+    </div>
+
+    <div class="container nav-inner">
+      <nav class="links">
+        <a class="active" href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact us</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 横幅 -->
+  <section class="hero">
+    <div class="hero-img" aria-hidden="true"></div>
+    <div class="hero-overlay">
+      <div class="chips">
+        <span class="chip">FIND YOUR&nbsp;</span>
+        <span class="chip">Happy Soul&nbsp;</span>
+        <span class="chip tiny">
+          at professional&nbsp; thai massage spa<span class="mobile-break"> retreat your SOUL</span>
+        </span>
+        <span class="chip tiny">at xia's massage, Sugar land . TX</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 引导语（与站点一致的文案） -->
+  <section class="wave-section">
+    <!-- 顶部波浪 -->
+    <div class="wave-top">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+        <path d="M0,32 C180,80 360,0 540,32 C720,64 900,80 1080,48 C1260,16 1440,64 1440,64 L1440,0 L0,0 Z" fill="#4b5563"></path>
+      </svg>
+    </div>
+
+    <!-- 中间文字 -->
+    <p>
+      Close your eyes and let yourself be transported to Thailand by the skilled hands of<br>
+      our therapists.
+    </p>
+
+    <!-- 底部波浪 -->
+    <div class="wave-bottom">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+        <path d="M0,32 C180,0 360,64 540,32 C720,0 900,16 1080,48 C1260,80 1440,16 1440,16 L1440,80 L0,80 Z" fill="#fff"></path>
+      </svg>
+    </div>
+  </section>
+
+    <!-- Services（5项） -->
+    <section class="services-row">
+      <div class="svc">
+        <img src="https://images.unsplash.com/photo-1544161515-4ab6ca6c296b?q=80&w=600&auto=format&fit=crop" alt="streching">
+        <div class="pill">streching</div>
+      </div>
+      <div class="svc">
+        <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?q=80&w=600&auto=format&fit=crop" alt="walking on body">
+        <div class="pill">walking on body</div>
+      </div>
+      <div class="svc">
+        <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=600&auto=format&fit=crop" alt="hot stone">
+        <div class="pill">hot stone</div>
+      </div>
+      <div class="svc">
+        <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?q=80&w=600&auto=format&fit=crop" alt="medicine heat pad">
+        <div class="pill">medicine heat pad</div>
+      </div>
+      <div class="svc">
+        <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?q=80&w=600&auto=format&fit=crop" alt="Essential oils">
+        <div class="pill">Essential oils</div>
+      </div>
+    </section>
+
+
+  <!-- Testimonials（4条，与站点文案一致） -->
+  <section class="testimonials">
+    <!-- 顶部波浪 -->
+    <div class="wave-top">
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+        <path d="M0,32 C180,80 360,0 540,32 C720,64 900,80 1080,48 C1260,16 1440,64 1440,64 L1440,0 L0,0 Z" fill="#fff"></path>
+      </svg>
+    </div>
+
+    <div class="container">
+      <div class="reviews-grid">
+        <!-- 1 -->
+        <article class="review">
+          <div class="avatar">K</div>
+          <h3>Kimberly Pham <span>review</span></h3>
+          <p>
+            NEW Xia's Massage is an absolute gem! My sister and I decided to try out this place, and we are so glad that we did. From the moment we went in, we were warmly greeted. Her snacks (especially her homemade ones) were delicious. 
+            There are also many options to choose for what to undergo. We both decided on the 120 minutes Thai Combination and came back feeling so refreshed. The price is very reasonable for the quality of the massage as never once did it felt like they were getting tired. Throughout they the 120 minutes, the strength and techniques were perfect. Even after the massage, we were allowed to sit down, relax, eat more snacks, drink delicious herbal tea, and then go on our way when we felt like it. 
+            Everyone is so kind. When I am back in town, I am going back to this place again. Definitely recommend going to this place!
+          </p>
+        </article>
+
+        <!-- 2 -->
+        <article class="review">
+          <div class="avatar">T</div>
+          <h3>Tim Flaherty <span>review</span></h3>
+          <p>
+            If you are looking for a very professional, intelligent, medical based massage this is the place.
+            I travel often for work and this was one of the best massages I have had...
+          </p>
+        </article>
+
+        <!-- 3 -->
+        <article class="review">
+          <div class="avatar">A</div>
+          <h3>Ashmir Jiwani <span>review</span></h3>
+          <p>
+            A friend recommended this spot to me and this has easily become my new go to for a massage. 
+            The massage therapists are attentive and always do an excellent job. 
+            The staff is super friendly and welcoming to their guests. Definitely recommend, 10/10
+          </p>
+        </article>
+
+        <!-- 4 -->
+        <article class="review">
+          <div class="avatar">E</div>
+          <h3>Eniye Elegon <span>review</span></h3>
+          <p>
+            10/10 would highly recommend. I was a tad nervous to try a new massage location but I’m THANKFUL I took a leap of faith. The environment is so relaxing and masseuse Phat was very professional and sweet. 
+            Not to mention, she delivered an incredible massage. I will absolutely be back! 
+          </p>
+        </article>
+      </div>
+    </div>
+
+</section>
+
+
+  <!-- ===== Footer ===== -->
+<footer class="site-footer">
+  <div class="ft container">
+    <!-- 左：链接 -->
+    <div class="ft-col">
+      <h4>Useful Links</h4>
+      <nav class="ft-links">
+        <a href="index.html">Home</a>
+        <a href="contact.html">About us</a>
+        <a href="#">Products</a>
+        <a href="services.html">Services</a>
+        <a href="#">Legal</a>
+        <a href="#">Privacy Policy</a>
+        <a href="contact.html">Contact us</a>
+      </nav>
+    </div>
+
+    <!-- 中：About us 文案 -->
+    <div class="ft-col">
+      <h4>About us</h4>
+      <p>
+        We provide special healing massages that focus on reinvigorating and rejuvenating your body.
+        Our practices are based on centuries of tradition. Our massages are a form of art, with
+        guaranteed results. You don't have to worry about any unorthodox and unproven methods at
+        the XIA'S MASSAGE. We only do what's best. Our products are designed for small to medium size
+        companies willing to optimize their performance.
+      </p>
+      <p>
+        We value your time. When you sign up for one of our services, you can take as long as you need
+        to prepare. The clock only starts ticking when your treatment actually starts. We ensure that
+        you get what you pay for. Many other retreats include your preparation time within your 60 minutes
+        of pleasure. With us, you can expect the best value for your time.
+      </p>
+    </div>
+
+    <!-- 右：联系方式 -->
+    <div class="ft-col">
+      <h4>Connect with us</h4>
+      <div class="ft-contact">
+        <div><span>CALL：</span><a href="tel:+12813025114">1(281)-302-5114</a></div>
+        <address>
+          1914 Wescott Ave suit 130,<br>
+          Sugar Land, TX 77479
+        </address>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- <script>
+    fetch("navbar.html")
+      .then(response => {
+        if (!response.ok) throw new Error("HTTP error " + response.status);
+        return response.text();
+      })
+      .then(html => {
+        document.getElementById("navbar").innerHTML = html;
+      })
+      .catch(err => console.error("Error loading navbar:", err));
+  </script> -->
+
+</body>
+</html>

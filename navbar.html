@@ -1,0 +1,50 @@
+<!-- 顶部导航 -->
+<header class="nav">
+  <div class="row">
+    <!-- 搜索按钮 -->
+    <button class="search-btn">
+      <!-- 放大镜 SVG -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="16.65" y1="16.65" x2="22" y2="22"></line>
+      </svg>
+    </button>
+
+    <!-- Center logo -->
+    <div class="logo">
+      <img src="images/logo.svg" alt="XIA's Massage Houston">
+    </div>
+
+    <!-- Right buttons -->
+    <div class="actions">
+      <button class="btn">Sign in</button>
+      <button class="btn gold">Contact Us</button>
+    </div>
+  </div>
+
+  <div class="container nav-inner">
+    <nav class="links">
+      <a class="active" href="home.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact us</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #eee}
+    .nav-inner{height:72px;display:flex;align-items:center;gap:28px; justify-content:center;}
+    .logo{width:48px;height:48px;border-radius:8px;border:1px solid #e5e7eb;background:#ddd}
+    .links{display:flex;gap:30px;margin-right:120px;}
+    .links a{padding:8px 6px;border-radius:10px;font-weight:600}
+    .links a.active{color:#111}
+    .actions{display:flex;gap:12px}
+    .btn{height:40px;padding:0 16px;border-radius:999px;border:1px solid #e5e7eb;background:#fff;font-weight:700;cursor:pointer}
+    .btn.gold{background:var(--brand);border-color:var(--brand);color:#fff}
+    .btn.gold:hover{background:var(--brand-dark)}
+    .hamburger{display:none;margin-left:auto}
+    @media (max-width:860px){
+      .links{display:none}
+      .hamburger{display:block}
+    } 
+</style>
